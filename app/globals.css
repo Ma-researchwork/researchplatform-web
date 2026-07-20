@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  background: #fff;
+  color: #212121;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E0E0E0; border-radius: 3px; }
+
+/* Nav items */
+.nav-item {
+  @apply flex items-center gap-3 px-3 py-2 rounded-md text-gray-600 text-sm
+         hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer w-full;
+}
+.nav-item.active { @apply bg-orange-50 text-orange-600 font-medium; }
+
+/* Vote buttons */
+.vote-btn {
+  @apply flex items-center justify-center w-6 h-6 rounded
+         text-gray-400 hover:bg-gray-100 hover:text-orange-500 transition-colors;
+}
+.vote-btn.voted { @apply text-orange-500; }
+
+/* Hub pills */
+.hub-pill {
+  @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs
+         bg-gray-100 text-gray-500 hover:bg-orange-50 hover:text-orange-600
+         transition-colors cursor-pointer whitespace-nowrap;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm font-medium
+         bg-orange-500 text-white hover:bg-orange-600 transition-colors disabled:opacity-50;
+}
+.btn-secondary {
+  @apply inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-sm font-medium
+         border border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors;
+}
+.btn-ghost {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm
+         text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors;
+}
+
+/* Tab bar */
+.tab-btn {
+  @apply px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap;
+}
+.tab-btn.active { @apply border-orange-500 text-orange-600; }
+.tab-btn.inactive { @apply border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300; }
+
+/* Star rating */
+.star { @apply text-gray-300 cursor-pointer transition-colors; }
+.star.filled { @apply text-orange-400; }
+
+/* Card hover */
+.paper-card { @apply hover:bg-gray-50 transition-colors; }
+
+/* Input */
+.rh-input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
+         focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent
+         transition-colors placeholder:text-gray-400;
+}
+.rh-textarea {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
+         focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent
+         transition-colors placeholder:text-gray-400 resize-none;
+}
+
+/* Badge */
+.badge {
+  @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+}
+.badge-blue   { @apply bg-blue-50 text-blue-600; }
+.badge-green  { @apply bg-green-50 text-green-600; }
+.badge-orange { @apply bg-orange-50 text-orange-600; }
+.badge-purple { @apply bg-purple-50 text-purple-600; }
+.badge-gray   { @apply bg-gray-100 text-gray-600; }
+
+/* Recommendation colors */
+.rec-accept          { @apply bg-green-50 text-green-700 border-green-200; }
+.rec-minor_revision  { @apply bg-yellow-50 text-yellow-700 border-yellow-200; }
+.rec-major_revision  { @apply bg-orange-50 text-orange-700 border-orange-200; }
+.rec-reject          { @apply bg-red-50 text-red-700 border-red-200; }
+
+/* ---- Entrance animations -------------------------------------------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+/* Staggered children — set --i on each item */
+.stagger > * {
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
